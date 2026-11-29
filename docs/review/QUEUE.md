@@ -6,6 +6,6 @@ The builder writes the briefs and adds rows here. Reviewers take the next Open b
 
 | # | Brief | Status | Suggested reviewer | Effort | Notes |
 |---|---|---|---|---|---|
-| 01 | [brief-01-physics-audit.md](brief-01-physics-audit.md) | Done (PR #3) | any (a browser helps) | High | Seven Canva AI physics pages |
-| 02 | [brief-02-playtest-live-pages.md](brief-02-playtest-live-pages.md) | Done (PR #4) | needs a browser | High | Every GitHack link in the READMEs and blog |
-| 03 | [brief-03-proofread.md](brief-03-proofread.md) | Done (PR #5) | any | Medium | LaTeX Practice and Paper 1B Practice |
+| 01 | [brief-01-physics-audit.md](brief-01-physics-audit.md) | Checked | any (a browser helps) | High | PR #3. ~14 Must fix confirmed; parallax fix corrected (reads too high); see check-01-03.md |
+| 02 | [brief-02-playtest-live-pages.md](brief-02-playtest-live-pages.md) | Checked | needs a browser | High | PR #4. Dead relativity page, broken KaTeX, leftovers confirmed; 2020 phone support rejected; see check-01-03.md |
+| 03 | [brief-03-proofread.md](brief-03-proofread.md) | Checked | any | Medium | PR #5. Answer checker and reference errors confirmed; spelling change rejected; see check-01-03.md |
