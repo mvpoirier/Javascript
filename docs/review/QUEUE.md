@@ -8,4 +8,4 @@ The builder writes the briefs and adds rows here. Reviewers take the next Open b
 |---|---|---|---|---|---|
 | 01 | [brief-01-physics-audit.md](brief-01-physics-audit.md) | Done (PR #3) | any (a browser helps) | High | Seven Canva AI physics pages |
 | 02 | [brief-02-playtest-live-pages.md](brief-02-playtest-live-pages.md) | Done (PR #4) | needs a browser | High | Every GitHack link in the READMEs and blog |
-| 03 | [brief-03-proofread.md](brief-03-proofread.md) | Open | any | Medium | LaTeX Practice and Paper 1B Practice |
+| 03 | [brief-03-proofread.md](brief-03-proofread.md) | Done (PR #5) | any | Medium | LaTeX Practice and Paper 1B Practice |
