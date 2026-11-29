@@ -16,7 +16,7 @@ There is no build step and no test suite. Open each changed page in a browser (o
 
 ## Releasing
 
-Merge to `master` after Mike's "go". GitHack serves `master` directly, so the change is live at once (allow a few minutes for its cache). Open the changed pages' GitHack links and check they load and work; if you broke something, revert your own commit at once and tell Mike.
+Merge to `master` after Mike's "go". GitHub Pages republishes within a few minutes (GitHack also serves `master`, with a short cache). Open the changed pages at `https://mvpoirier.github.io/Javascript/...` and check they load and work; if you broke something, revert your own commit at once and tell Mike.
 
 ## Branch Builder
 
