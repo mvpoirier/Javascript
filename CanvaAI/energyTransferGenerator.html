@@ -1,5 +1,5 @@
 <!--
-    DP Physics B1 Thermal Energy Transfer
+    DP Physics B.1 Thermal Conduction
     
     Author: Mike Poirier
     Developed with: Canva AI
@@ -12,8 +12,7 @@
  <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thermal Energy Transfer Question Generator</title>
-  <script src="/_sdk/element_sdk.js"></script>
+  <title>Thermal Conduction Question Generator (B.1)</title>
   <style>
     body {
       box-sizing: border-box;
@@ -373,13 +372,12 @@
     }
   </style>
   <style>@view-transition { navigation: auto; }</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
   <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
  </head>
  <body>
   <div class="container">
    <header class="header">
-    <h1 class="title" id="main-title">Thermal Energy Transfer Practice</h1>
+    <h1 class="title" id="main-title">Thermal Conduction Practice (B.1)</h1>
     <p class="instructions" id="instructions">Practice solving heat conduction problems. Click to generate a random question and solve for the unknown variable.</p>
    </header>
    <div class="equation-box">
@@ -438,7 +436,7 @@
   </div>
   <script>
     const defaultConfig = {
-      main_title: "Thermal Energy Transfer Practice",
+      main_title: "Thermal Conduction Practice (B.1)",
       instruction_text: "Practice solving heat conduction problems. Click to generate a random question and solve for the unknown variable.",
       generate_button_text: "Generate Question",
       submit_button_text: "Check Answer",
@@ -614,7 +612,8 @@
       }
 
       const tolerance = Math.abs(currentQuestion.answer * 0.02);
-      const isCorrect = Math.abs(userAnswer - currentQuestion.answer) <= tolerance;
+      const sameTo2sf = Number(userAnswer.toPrecision(2)) === Number(currentQuestion.answer.toPrecision(2));
+      const isCorrect = Math.abs(userAnswer - currentQuestion.answer) <= tolerance || sameTo2sf;
 
       let workingSteps = '';
       const g = currentQuestion.given;
@@ -624,7 +623,7 @@
           workingSteps = `
 Q/t = kA(ΔT/x)
 Q/t = (${g.k})(${g.A})(${g.dT})/(${g.x})
-Q/t = ${currentQuestion.answer.toFixed(2)} W
+Q/t = ${sig3(currentQuestion.answer)} W
           `;
           break;
         case 'k':
@@ -632,7 +631,7 @@ Q/t = ${currentQuestion.answer.toFixed(2)} W
 Q/t = kA(ΔT/x)
 k = (Q/t)x / (AΔT)
 k = (${g['Q/t']})(${g.x}) / ((${g.A})(${g.dT}))
-k = ${currentQuestion.answer.toFixed(2)} W/m·K
+k = ${sig3(currentQuestion.answer)} W/m·K
           `;
           break;
         case 'A':
@@ -640,7 +639,7 @@ k = ${currentQuestion.answer.toFixed(2)} W/m·K
 Q/t = kA(ΔT/x)
 A = (Q/t)x / (kΔT)
 A = (${g['Q/t']})(${g.x}) / ((${g.k})(${g.dT}))
-A = ${currentQuestion.answer.toFixed(4)} m²
+A = ${sig3(currentQuestion.answer)} m²
           `;
           break;
         case 'ΔT':
@@ -648,7 +647,7 @@ A = ${currentQuestion.answer.toFixed(4)} m²
 Q/t = kA(ΔT/x)
 ΔT = (Q/t)x / (kA)
 ΔT = (${g['Q/t']})(${g.x}) / ((${g.k})(${g.A}))
-ΔT = ${currentQuestion.answer.toFixed(2)} K
+ΔT = ${sig3(currentQuestion.answer)} K
           `;
           break;
         case 'x':
@@ -656,12 +655,17 @@ Q/t = kA(ΔT/x)
 Q/t = kA(ΔT/x)
 x = kA(ΔT) / (Q/t)
 x = (${g.k})(${g.A})(${g.dT}) / (${g['Q/t']})
-x = ${currentQuestion.answer.toFixed(4)} m
+x = ${sig3(currentQuestion.answer)} m
           `;
           break;
       }
 
       showFeedback(isCorrect, workingSteps, userAnswer);
+    }
+
+    // Three significant figures, written without powers of ten (e.g. 198000, 0.00625)
+    function sig3(v) {
+      return String(Number(v.toPrecision(3)));
     }
 
     function showFeedback(isCorrect, working, userAnswer = null) {
@@ -671,14 +675,14 @@ x = ${currentQuestion.answer.toFixed(4)} m
       if (isCorrect) {
         feedback.innerHTML = `
           <div class="feedback-title">✓ Correct!</div>
-          <div class="feedback-details">Your answer of ${userAnswer.toFixed(2)} ${currentQuestion.type.unit} is correct.</div>
+          <div class="feedback-details">Your answer of ${sig3(userAnswer)} ${currentQuestion.type.unit} is correct.</div>
           <div class="working-section">${working}</div>
         `;
       } else {
         feedback.innerHTML = `
           <div class="feedback-title">✗ ${userAnswer === null ? 'Invalid Input' : 'Incorrect'}</div>
           <div class="feedback-details">
-            ${userAnswer === null ? working : `The correct answer is ${currentQuestion.answer.toFixed(2)} ${currentQuestion.type.unit}`}
+            ${userAnswer === null ? working : `The correct answer is ${sig3(currentQuestion.answer)} ${currentQuestion.type.unit}`}
           </div>
           ${userAnswer !== null ? `<div class="working-section">${working}</div>` : ''}
         `;
@@ -804,5 +808,5 @@ x = ${currentQuestion.answer.toFixed(4)} m
       onConfigChange(config);
     }
   </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a56b6821420dc13',t:'MTc2NDI5OTg1My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ </body>
 </html>

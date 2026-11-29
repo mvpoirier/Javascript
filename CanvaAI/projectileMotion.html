@@ -9,8 +9,7 @@
 
 <!doctype html>
 <html lang="en">
- <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260903-01-60c1506","C":{"Abril Fatface":"YACgEZbkUVE,0","Alfa Slab One":"YACgEYS9sJU,0","Anton":"YACgEcYqQ-A,0","Archivo":"YAHO2-t-jNE,0","Arial":"YAGyDvJ_4Ts,0","Bebas Neue":"YACgESME5ew,0","Bricolage Grotesque":"YAFyMcdwzpc,0","Canva Sans":"YAFLd8sKbwc,2","Caveat":"YALBs2ploWQ,0","Comic Sans MS":"YAHO2VMiyZo,0","Cormorant Garamond":"YAFdJhX-538,0","Courier New":"YAGzXiGs0_8,0","DM Sans":"YAD1aU3sLnI,0","DM Serif Display":"YAD1aYG82rc,0","Forum":"YACgEcnnqB4,0","Fraunces":"YAEul-FRQw4,0","Georgia":"YAGzXkO0pEM,0","Helvetica Neue":"YAFcf6CtJfI,0","Impact":"YAFcfnjI7Vk,0","Inter":"YAFdJvSyp_k,3","Iowan Old Style":"YAGNIFa8j9o,0","Jacques Francois":"YAHO2a5g66Q,0","JetBrains Mono":"YAFdJksXcAk,0","Libre Baskerville":"YACgEUFdPdA,0","Manrope":"YAHO2b2feC4,0","Merriweather":"YACgEXvHxxs,0","Montserrat":"YADLjI9qxTA,0","Nunito":"YACgEX8C5Gg,0","Oleo Script":"YACgEQQ14jI,0","Phantom Sans":"YAHO2E8Pb88,0","Playfair Display":"YACgEYmuCJE,0","Poppins":"YAFdJjbTu24,1","Press Start 2P":"YAFyGr-8pmQ,0","Quicksand":"YADWjpfPmdk,0","Raleway":"YACgEVg3xZg,0","Segoe UI":"YAHNdRD1Klw,0","Source Sans 3":"YAG4lO1Mj10,0","Spectral":"YAHO2rVUHIM,0","Times New Roman":"YAGzXW3gftg,0","Times":"YAGzXW3gftg,0","Ubuntu":"YACgERDU--Q,0","Work Sans":"YAGXhLOKv44,0","Yellowtail":"YACgEYG4kG4,0","ui-monospace":"YADlN8CFZ8Q,0","ui-sans-serif":"YACkoN-xg4g,0"}}');</script><script src="/_sdk/9e99ecf74af2a081.telemetry_sdk.js" integrity="sha512-tZ7fmfTx2KpCLjXQnEuL9azQ4A5+7+xumsx6r/WYVD0zCP/8LP8hDeCypMQesmP+WyAew4g7l5Ah23Bjd6yoVg=="></script>
-  <meta charset="UTF-8">
+ <head>  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IB Physics Projectile Motion Practice</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -160,9 +159,7 @@
       .trajectory-wrap { min-height: 290px; }
     }
   </style>
-  <script src="/_sdk/fbe2ebfd64647c54.data_sdk.js" type="text/javascript" integrity="sha512-vkTX6CfvpHc3WbjK+tFJCaDuw4ERA4aEV/e5/7+MMJPMTF4RJYCI6CAwJBT/gtDW+dba4uLSsPUgDjVDHWtgUQ=="></script>
-  <script src="/_sdk/fcb6dc01f91829ac.resizing_sdk.js" type="text/javascript" integrity="sha512-YK8JfnN705qaEaVhiL7pcVB2Rs/BbdX5yxV55Az8zT/1JanyEWTw9HqCF915m9iV1YEaoil8qsjJz03l1Kb0Ug=="></script>
- </head>
+     </head>
  <body data-template-id="__page-root">
   <div class="app-shell">
    <header class="w-full px-5 pt-7 sm:px-8 lg:px-12 lg:pt-10">
@@ -289,8 +286,7 @@
     </div>
    </footer>
   </div>
-  <script src="/_sdk/e10c717c7e974dd1.editing_sdk.js" integrity="sha512-BcrhlH+uc7adjbcWhp1iZYPDDw0dRJh9MMJKYNtKQ35BtD5tMsxKlz53TSV8BnEY+0eujtTiWSFjanv0cOjj1g=="></script>
-  <script>
+    <script>
     let g = 9.8;
     let currentData = {};
 
@@ -331,7 +327,7 @@
       document.getElementById("result-grid").innerHTML = "";
       document.getElementById("result-derivation").innerHTML = "";
       document.getElementById("result-feedback").textContent =
-        "Use a positive launch speed, a launch angle between 1° and 89°, and a launch height of zero or more.";
+        "Use a positive launch speed, a launch angle between 1° and 89°, a launch height of zero or more, and a positive g.";
       resultPanel.classList.remove("hidden");
       revealButton.classList.add("hidden");
       revealedState.classList.add("hidden");
@@ -340,7 +336,11 @@
 
     function calculateProjectile() {
       const gravity = numberValue("gravity-input");
-      if (Number.isFinite(gravity) && gravity > 0) g = gravity;
+      if (!Number.isFinite(gravity) || gravity <= 0) {
+        showInvalidResult();
+        return;
+      }
+      g = gravity;
       const speed = numberValue("projectile-speed");
       const angle = numberValue("projectile-angle");
       const height = numberValue("projectile-height");
@@ -375,7 +375,7 @@
         "\\(v = u + at,\\quad s = \\frac{(u+v)t}{2},\\quad s = ut + \\tfrac{1}{2}at^2,\\quad v^2 = u^2 + 2as,\\quad s = vt - \\tfrac{1}{2}at^2\\)<br>" +
         "\\(u_x = v\\cos\\theta = " + speed.toFixed(2) + "\\cos(" + angle.toFixed(0) + "^\\circ) = " + vx.toFixed(2) + "\\,\\mathrm{m\\,s^{-1}}\\)<br>" +
         "\\(u_y = v\\sin\\theta = " + speed.toFixed(2) + "\\sin(" + angle.toFixed(0) + "^\\circ) = " + vy.toFixed(2) + "\\,\\mathrm{m\\,s^{-1}}\\)<br>" +
-        "\\(v_{y,\\mathrm{impact}}^2 = u_y^2 + 2as = " + vy.toFixed(2) + "^2 + 2(-" + gravity.toFixed(2) + ")( -" + height.toFixed(2) + ")\\)<br>" +
+        "\\(v_{y,\\mathrm{impact}}^2 = u_y^2 + 2as = " + vy.toFixed(2) + "^2 + 2(-" + g.toFixed(2) + ")( -" + height.toFixed(2) + ")\\)<br>" +
         "\\(v_{y,\\mathrm{impact}} = -\\sqrt{u_y^2 + 2gh} = " + impactVy.toFixed(2) + "\\,\\mathrm{m\\,s^{-1}}\\)<br>" +
         "\\(v = u + at: \\;t = \\frac{v_{y,\\mathrm{impact}} - u_y}{-g} = " + time.toFixed(2) + "\\,\\mathrm{s}\\)<br>" +
         "\\(R = u_xt = " + vx.toFixed(2) + "\\times" + time.toFixed(2) + " = " + range.toFixed(2) + "\\,\\mathrm{m}\\)<br>" +
@@ -386,7 +386,7 @@
       }
 
       document.getElementById("result-feedback").textContent =
-        "Treat x and y independently: horizontal velocity stays constant while vertical acceleration is −9.8 m s⁻².";
+        "Treat x and y independently: horizontal velocity stays constant while vertical acceleration is −" + g.toFixed(1) + " m s⁻².";
 
       hideAnswer();
       drawMotion();
@@ -559,12 +559,13 @@
       document.getElementById("gravity-input").value = 9.8;
       document.getElementById("gravity-slider").value = 9.8;
       g = 9.8;
+      calculateProjectile();
     });
 
     window.addEventListener("resize", drawMotion);
 
     document.addEventListener("DOMContentLoaded", () => {
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
       calculateProjectile();
       if (window.MathJax && window.MathJax.typesetPromise) {
         window.MathJax.typesetPromise();

@@ -22,9 +22,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SUVAT Equation Question Generator</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha34-n8MVd4RsNIU0KOVEMmg9rtabAXGök+wgSOlvASbe2mQTpaUSnvkNdLQhHYYHFA7w" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha34-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGqsACNwOZSOT" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha34-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
@@ -214,6 +214,7 @@
                     <p>$v = ${v} \\, \\text{m/s}$, $a = ${a} \\, \\text{m/s}^2$, $t = ${t} \\, \\text{s}$</p>
                     <p class="mt-4 mb-2"><strong>Equation:</strong></p>
                     <p>$s = vt - \\frac{1}{2}at^2$</p>
+                    <p class="text-sm text-gray-500">This is not in the data booklet: it comes from combining $v = u + at$ and $s = ut + \\frac{1}{2}at^2$ to remove $u$.</p>
                     <p class="mt-4 mb-2"><strong>Calculation:</strong></p>
                     <p>$s = (${v})(${t}) - \\frac{1}{2}(${a})(${t})^2$</p>
                     <p class="font-bold text-lg mt-2">$s = ${s.toFixed(2)} \\, \\text{m}$</p>

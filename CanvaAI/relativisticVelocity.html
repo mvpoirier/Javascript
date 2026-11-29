@@ -14,8 +14,6 @@
       * Time Dilation Factor
       * Length Contraction
       * Relativistic Velocity Addition
-      * Relativistic Momentum
-      * Kinetic Energy
     - Dynamic visualization with animated arrows showing velocity directions
     - Professional LaTeX mathematical notation using MathJax
     - Responsive design with beautiful space-themed styling
@@ -26,8 +24,6 @@
     - Δt = γ × Δt₀
     - L = L₀/γ
     - v = (u + v₀)/(1 + uv₀/c²)
-    - p = γmv
-    - KE = (γ - 1)mc²
 -->
 
 <!DOCTYPE html>
@@ -368,7 +364,7 @@
             </div>
 
             <div class="result-card">
-                <h3>Length Contraction</h3>
+                <h3>Length Contraction (L/L₀)</h3>
                 <div class="result-value" id="lengthContraction">0.866</div>
                 <div class="result-formula">$L = \frac{L_0}{\gamma}$</div>
             </div>
@@ -379,17 +375,6 @@
                 <div class="result-formula">$v = \frac{u + v_0}{1 + \frac{uv_0}{c^2}}$</div>
             </div>
 
-            <div class="result-card">
-                <h3>Relativistic Momentum</h3>
-                <div class="result-value" id="momentum">0.968 mc</div>
-                <div class="result-formula">$p = \gamma mv$</div>
-            </div>
-
-            <div class="result-card">
-                <h3>Kinetic Energy</h3>
-                <div class="result-value" id="kineticEnergy">0.392 mc²</div>
-                <div class="result-formula">$KE = (\gamma - 1)mc^2$</div>
-            </div>
         </div>
     </div>
 
@@ -400,8 +385,6 @@
             <p>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">Creative Commons Attribution 4.0 International License</a></p>
         </div>
     </footer>
-    <script>
-
     <script>
         let spaceshipDirection = 'away'; // 'toward' or 'away'
         let projectileDirection = 'away'; // 'toward' or 'away'
@@ -439,9 +422,6 @@
             // Calculate projectile velocity in Earth frame using relativistic velocity addition
             const vProjEarth = (vProjShip + vShip) / (1 + (vProjShip * vShip));
 
-            // Calculate projectile Lorentz factor
-            const gammaProjEarth = 1 / Math.sqrt(1 - vProjEarth * vProjEarth);
-
             // Update visualization
             updateVisualization(vShip, vProjEarth);
 
@@ -450,15 +430,13 @@
             document.getElementById('timeDilation').textContent = gamma.toFixed(3);
             document.getElementById('lengthContraction').textContent = (1/gamma).toFixed(3);
             document.getElementById('earthFrameVelocity').innerHTML = `$${vProjEarth.toFixed(3)}c$`;
-            document.getElementById('momentum').innerHTML = `$${(gammaProjEarth * Math.abs(vProjEarth)).toFixed(3)} mc$`;
-            document.getElementById('kineticEnergy').innerHTML = `$${(gammaProjEarth - 1).toFixed(3)} mc^2$`;
 
             // Update velocity displays in visualization
             document.getElementById('shipVelocityEarth').innerHTML = `$${vShip.toFixed(2)}c$`;
             document.getElementById('projVelocityEarth').innerHTML = `$${vProjEarth.toFixed(2)}c$`;
             
             // Re-render MathJax for updated content
-            if (window.MathJax) {
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
                 MathJax.typesetPromise();
             }
         }
@@ -498,5 +476,5 @@
         // Initialize
         updateCalculations();
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97c4db94150b3231',t:'MTc1NzQwMTc0MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
