@@ -306,7 +306,7 @@
     <div class="container">
         <div class="header">
             <h1>DP Physics A2 Dynamic Friction</h1>
-            <p>Analyzing the force due to friction when applying a net force at an angle</p>
+            <p>Analyzing the force due to friction when applying a force at an angle</p>
         </div>
 
         <div class="main-content">
@@ -318,7 +318,7 @@
                 </div>
 
                 <div class="diagram-container">
-                    <svg width="400" height="250" viewBox="0 0 400 250" id="diagram">
+                    <svg width="400" height="250" viewBox="0 0 400 250" id="diagram" style="max-width: 100%; height: auto;">
                         <!-- Ground -->
                         <line x1="20" y1="180" x2="380" y2="180" stroke="#8B4513" stroke-width="4"/>
                         <rect x="20" y="180" width="360" height="20" fill="#D2B48C"/>
@@ -412,7 +412,6 @@
                                     <option value="uranus">Uranus (8.7 N/kg)</option>
                                     <option value="neptune">Neptune (11.2 N/kg)</option>
                                     <option value="pluto">Pluto (0.6 N/kg)</option>
-                                    <option value="sun">Sun (274 N/kg)</option>
                                 </select>
                             </div>
                         </div>
@@ -446,11 +445,11 @@
                                 </select>
                             </div>
                             
-                            <div class="control-group custom-friction" id="customFriction">
+                            <div class="control-group custom-friction" id="customFrictionStatic">
                                 <label for="muStaticInput">μₛ (Static):</label>
                                 <input type="number" id="muStaticInput" value="0.5" min="0" max="2" step="0.01" onchange="updateProblem()">
                             </div>
-                            <div class="control-group custom-friction" id="customFriction">
+                            <div class="control-group custom-friction" id="customFrictionKinetic">
                                 <label for="muKineticInput">μₖ (Kinetic):</label>
                                 <input type="number" id="muKineticInput" value="0.3" min="0" max="2" step="0.01" onchange="updateProblem()">
                             </div>
@@ -556,8 +555,7 @@
             'saturn': { gravity: 10.4, name: 'Saturn' },
             'uranus': { gravity: 8.7, name: 'Uranus' },
             'neptune': { gravity: 11.2, name: 'Neptune' },
-            'pluto': { gravity: 0.6, name: 'Pluto' },
-            'sun': { gravity: 274, name: 'Sun' }
+            'pluto': { gravity: 0.6, name: 'Pluto' }
         };
 
         function toggleFrictionMode() {
@@ -706,6 +704,11 @@
             if (currentProblem.frictionMode === 'custom') {
                 currentProblem.customMuStatic = parseFloat(document.getElementById('muStaticInput').value);
                 currentProblem.customMuKinetic = parseFloat(document.getElementById('muKineticInput').value);
+                if (currentProblem.customMuKinetic > currentProblem.customMuStatic) {
+                    // Dynamic friction is never larger than maximum static friction
+                    currentProblem.customMuKinetic = currentProblem.customMuStatic;
+                    document.getElementById('muKineticInput').value = currentProblem.customMuStatic;
+                }
             } else {
                 currentProblem.surface = document.getElementById('surfaceSelect').value;
             }
@@ -864,30 +867,40 @@
                 mu_k = material.kinetic;
             }
             
-            const g = p.gravity;
+            // Work from the same rounded values the problem shows, so every step can be checked by hand
+            const sf = v => toSigFigs(v, p.sigFigs);
+            const g = sf(p.gravity);
+            const mass = sf(p.mass);
+            const force = sf(p.force);
+            mu_s = sf(mu_s);
+            mu_k = sf(mu_k);
             const theta_rad = p.angle * Math.PI / 180;
-            
-            // Force components
-            const F_horizontal = p.force * Math.cos(theta_rad);
-            const F_vertical = p.force * Math.sin(theta_rad);
-            
-            // Normal force (ensure it's positive)
-            const N = Math.max(0, p.mass * g - F_vertical);
-            
+
+            // Force components (snap floating-point dust such as cos 90° to zero)
+            const snap = v => Math.abs(v) < 1e-9 ? 0 : v;
+            const F_horizontal = sf(snap(force * Math.cos(theta_rad)));
+            const F_vertical = sf(snap(force * Math.sin(theta_rad)));
+
+            // If the upward pull is bigger than the weight, the box lifts off the surface
+            const weight = mass * g;
+            const liftOff = F_vertical > weight;
+            const N = liftOff ? 0 : sf(weight - F_vertical);
+            const verticalAcceleration = liftOff ? sf((F_vertical - sf(weight)) / mass) : 0;
+
             // Determine if box moves
-            const f_max_static = mu_s * N;
-            const isMoving = (mu_s > 0) ? (F_horizontal > f_max_static) : true; // If frictionless, always moving
-            
+            const f_max_static = sf(mu_s * N);
+            const isMoving = (mu_s > 0 && !liftOff) ? (F_horizontal > f_max_static) : F_horizontal > 0;
+
             let acceleration, friction_force;
-            
-            if (mu_s === 0 && mu_k === 0) {
+
+            if (liftOff || (mu_s === 0 && mu_k === 0)) {
                 // Frictionless surface
                 friction_force = 0;
-                acceleration = F_horizontal / p.mass;
+                acceleration = F_horizontal / mass;
             } else if (isMoving) {
                 // Kinetic friction applies
-                friction_force = mu_k * N;
-                acceleration = (F_horizontal - friction_force) / p.mass;
+                friction_force = sf(mu_k * N);
+                acceleration = (F_horizontal - friction_force) / mass;
             } else {
                 // Static friction applies
                 friction_force = F_horizontal; // Static friction equals applied force
@@ -899,6 +912,9 @@
                 acceleration: toSigFigs(acceleration, p.sigFigs),
                 friction_force: toSigFigs(friction_force, p.sigFigs),
                 isMoving: isMoving,
+                liftOff: liftOff,
+                verticalAcceleration: verticalAcceleration,
+                weight: sf(weight),
                 F_horizontal: toSigFigs(F_horizontal, p.sigFigs),
                 F_vertical: toSigFigs(F_vertical, p.sigFigs),
                 f_max_static: toSigFigs(f_max_static, p.sigFigs),
@@ -924,7 +940,7 @@
             const solutionHTML = `
                 <div class="solution-step" style="background: #fff3cd; border-left: 3px solid #f39c12;">
                     <div class="step-title">📏 Significant Figures Note</div>
-                    <p><strong>All calculations are rounded to ${p.sigFigs} significant figures</strong> to practice proper error propagation and uncertainty handling in physics measurements.</p>
+                    <p><strong>The data are given to ${p.sigFigs} significant figures</strong>, and each step below is rounded to ${p.sigFigs} significant figures so you can check it on your calculator.</p>
                 </div>
                 
                 <div class="solution-step">
@@ -934,6 +950,21 @@
                     $$F_y = F \\sin(\\theta) = ${force_sf} \\times \\sin(${p.angle}°) = ${r.F_vertical} \\text{ N}$$
                 </div>
 
+                ${r.liftOff ? `
+                <div class="solution-step">
+                    <div class="step-title">Step 2: Compare the upward pull with the weight</div>
+                    $$mg = ${mass_sf} \\times ${gravity_sf} = ${r.weight} \\text{ N}$$
+                    <p>Since $F_y > mg$ (${r.F_vertical} > ${r.weight}), the box <strong>lifts off the surface</strong>. There is no contact, so the normal force and friction are both zero:</p>
+                    $$N = 0 \\text{ N}, \\quad f = 0 \\text{ N}$$
+                    <p>The box also accelerates upwards:</p>
+                    $$a_y = \\frac{F_y - mg}{m} = \\frac{${r.F_vertical} - ${r.weight}}{${mass_sf}} = ${r.verticalAcceleration} \\text{ m/s}^2$$
+                </div>
+
+                <div class="solution-step">
+                    <div class="step-title">Step 3: Calculate the horizontal acceleration</div>
+                    $$a_x = \\frac{F_x}{m} = \\frac{${r.F_horizontal}}{${mass_sf}} = ${r.acceleration} \\text{ m/s}^2$$
+                </div>
+                ` : `
                 <div class="solution-step">
                     <div class="step-title">Step 2: Calculate the normal force</div>
                     <p>Apply Newton's second law in the vertical direction (no vertical acceleration):</p>
@@ -969,6 +1000,7 @@
                         $$a_x = 0 \\text{ m/s}^2$$
                     `}
                 </div>
+                `}
             `;
 
             document.getElementById('solutionSteps').innerHTML = solutionHTML;
@@ -989,7 +1021,7 @@
             `;
 
             // Re-render MathJax
-            if (window.MathJax) {
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
                 MathJax.typesetPromise([document.getElementById('solutionSteps')]);
             }
         }
@@ -999,10 +1031,10 @@
             const randomMass = Math.round((Math.random() * 20 + 5) * 10) / 10;
             
             // Random force between 50-180 N
-            const randomForce = Math.round((Math.random() * 130 + 50) * 10) / 10;
+            let randomForce = Math.round((Math.random() * 130 + 50) * 10) / 10;
             
             // Random angle between 0-60 degrees
-            const randomAngle = Math.round(Math.random() * 60);
+            let randomAngle = Math.round(Math.random() * 60);
             
             // Random surface material
             const surfaceKeys = Object.keys(materials);
@@ -1015,6 +1047,14 @@
             const planetKeys = Object.keys(planets);
             const randomPlanet = planetKeys[Math.floor(Math.random() * planetKeys.length)];
             const randomGravity = planets[randomPlanet].gravity;
+
+            // Keep the box on the surface: the upward pull stays below 85% of the weight
+            const maxPull = 0.85 * randomMass * randomGravity;
+            if (randomForce * Math.sin(randomAngle * Math.PI / 180) > maxPull) {
+                const smallerForce = Math.floor(maxPull / Math.sin(randomAngle * Math.PI / 180) * 10) / 10;
+                randomForce = Math.max(smallerForce, 1);
+                randomAngle = randomForce * Math.sin(randomAngle * Math.PI / 180) > maxPull ? 0 : randomAngle;
+            }
             
             // Update the problem parameters
             currentProblem.mass = randomMass;
@@ -1069,5 +1109,5 @@
         updateDiagram();
         updateProblem();
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97d6eac7d402d02a',t:'MTc1NzU5MTEwOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>

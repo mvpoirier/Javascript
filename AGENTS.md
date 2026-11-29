@@ -10,7 +10,7 @@ Every AI agent working in this repo reads this file first, whatever model or too
 - `flappyBirdClones/`, `sootyDetector/`, `physicsDemo/`, `sortingVisualization/`, `squareCircle/`, `editorp5js/`: older teaching and coding-journal projects (2020), several embedded in blog posts on https://mvpoirier.github.io/.
 - `TEMPLATE/`: a starter page with p5.js, ml5.js and matter.js loaded from a CDN.
 
-Pages are served straight from `master` through GitHack (`https://raw.githack.com/mvpoirier/Javascript/master/<path>`). Libraries load from CDNs (unpkg, jsdelivr, cdnjs, Tailwind) or a local `libraries/` folder.
+Students reach the pages through GitHub Pages at `https://mvpoirier.github.io/Javascript/<path>` (the website's Sims & Sketches page links there), published from `master`. Older blog posts and READMEs also use GitHack links (`https://raw.githack.com/mvpoirier/Javascript/master/<path>`), which serve `master` too. Libraries load from CDNs (unpkg, jsdelivr, cdnjs, Tailwind) or a local `libraries/` folder.
 
 **Owner:** Mike Poirier (DP Physics teacher). He decides what goes in. Keep replies short and in plain language: Mike is a teacher, not a programmer.
 
@@ -34,7 +34,7 @@ There is no build step and no test suite. To check a page, open it in a browser 
 - **Ask questions as multiple-choice pop-ups** where your tool has them (recommended option first), not buried in a message.
 - **Never paste, print, commit or ask for passwords, tokens, keys or access codes.**
 - **Physics must be right.** Check physics, equations, units and symbols in the `CanvaAI/` pages against the IB DP Physics guide and data booklet (first assessment 2025), not memory.
-- **Pages by other authors** (e.g. `CanvaAI/statisticalAnalysis.html` by Mike Holland) are changed only with Mike's OK.
+- **Pages by other authors** are changed only with Mike's OK. Mike has permission to edit Mike Holland's `CanvaAI/statisticalAnalysis.html`: keep every edit transparent by keeping his credit, adding an "Edited" line to the comment at the top, and keeping the visible edit note at the bottom of the page up to date.
 - **The 2020 coding-journal projects are kept as they were.** Fix them only if a page is broken; don't modernise or restyle them.
 - **Don't break links.** Blog posts and READMEs link to these pages by path, so don't rename or move a page without Mike's OK, and update `README.md` and `CanvaAI/README.md` when a page is added or renamed.
 - **Privacy:** pages are for students. Don't add tracking, analytics, sign-ins or uploads.
@@ -43,7 +43,7 @@ There is no build step and no test suite. To check a page, open it in a browser 
 
 - Reviewers: `review/NN-<topic>`, and write only in `docs/review/`.
 - Branch builders: `build/<topic>`, finishing with a pull request.
-- **Pushing to `master` changes the live pages at once** (GitHack serves `master`, and blog posts embed some pages), so only the builder merges to `master`, after Mike's "go".
+- **Pushing to `master` changes the live pages** (GitHub Pages and GitHack both serve `master`, and blog posts embed some pages), so only the builder merges to `master`, after Mike's "go".
 - Review work lives in `docs/review/`: `QUEUE.md`, the builder's `brief-NN-<name>.md`, and reviewers' `report-NN-<name>.md` or `draft-NN-<name>.md`.
 
 ## Your Role

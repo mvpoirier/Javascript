@@ -16,6 +16,6 @@
 
 ## Student Submissions
 - [HL](https://multigame5.herokuapp.com/)
-- [PM](parthmahawar.github.io/p5flappy)
+- [PM](https://parthmahawar.github.io/p5flappy)
 - [AE](https://rawcdn.githack.com/Leguu/flappy/969d85fdc36311cb068308bc932e497386f6f49a/flappy.html)
 - [CS](https://raw.githack.com/buymom/flappybird/master/flappybird/index.html)

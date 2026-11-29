@@ -163,6 +163,8 @@ Technologies: HTML5 Canvas, CSS3, JavaScript, MathJax for LaTeX rendering
         #spacetimeCanvas {
             display: block;
             cursor: crosshair;
+            max-width: 100%;
+            height: auto;
         }
         
         .control-group {
@@ -381,9 +383,9 @@ Technologies: HTML5 Canvas, CSS3, JavaScript, MathJax for LaTeX rendering
         
         <div class="info-panel">
             <div class="tabs">
-                <button class="tab active" onclick="showTab('theory')">Theory</button>
-                <button class="tab" onclick="showTab('interpretation')">Interpretation</button>
-                <button class="tab" onclick="showTab('examples')">Examples</button>
+                <button class="tab active" onclick="showTab('theory', event)">Theory</button>
+                <button class="tab" onclick="showTab('interpretation', event)">Interpretation</button>
+                <button class="tab" onclick="showTab('examples', event)">Examples</button>
             </div>
             
             <div id="theory" class="tab-content active">
@@ -417,11 +419,11 @@ Technologies: HTML5 Canvas, CSS3, JavaScript, MathJax for LaTeX rendering
             <div id="examples" class="tab-content">
                 <h3 style="color: #4facfe; margin-bottom: 15px;">DP Physics Examples</h3>
                 
-                <p><strong>Twin Paradox:</strong> Shows how proper time differs from coordinate time. The traveling twin ages less due to time dilation during acceleration phases.</p>
+                <p><strong>Twin Paradox:</strong> Shows how proper time differs from coordinate time. The Earth twin stays in one inertial frame and ages 5 years. The travelling twin's worldline has two inertial legs, each with proper time 2 years (Δs² = 2.5² − 1.5² = 4), so they age only 4 years. The difference comes from the travelling twin changing inertial frame at the turnaround, which breaks the symmetry, not from time dilation during the acceleration.</p>
                 
                 <p><strong>Simultaneity:</strong> Events simultaneous in one frame are not simultaneous in another. The relativity of simultaneity depends on the relative velocity between frames.</p>
                 
-                <p><strong>Length Contraction:</strong> A rod's length appears contracted when measured in a frame where it's moving. The proper length is measured in the rod's rest frame.</p>
+                <p><strong>Length Contraction:</strong> A rod's length is contracted when measured in a frame where it is moving. The preset rod has proper length L₀ = 4 in frame S. The two selected events on its ends happen at the same time in S′ (Δt′ = 0), so Δx′ is its length in S′: L = L₀/γ = 4/1.667 = 2.4.</p>
                 
                 <p><strong>Time Dilation:</strong> Moving clocks run slower. The proper time (τ) is always less than the coordinate time (t) by a factor of γ.</p>
                 
@@ -436,12 +438,12 @@ Technologies: HTML5 Canvas, CSS3, JavaScript, MathJax for LaTeX rendering
         </div>
     </div>
 
-   <footer style="color: #2c3e50; text-align: center; padding: 20px; margin-top: 30px;">
+   <footer style="color: #cbd5e1; text-align: center; padding: 20px; margin-top: 30px;">
         <p style="margin: 0 0 10px 0; font-size: 0.9rem; opacity: 0.9;">
-            Developed by <a href="https://github.com/mvpoirier" target="_blank" rel="noopener noreferrer" style="color: #2c3e50; text-decoration: none;">Mike Poirier</a>, with Canva AI
+            Developed by <a href="https://github.com/mvpoirier" target="_blank" rel="noopener noreferrer" style="color: #cbd5e1; text-decoration: none;">Mike Poirier</a>, with Canva AI
         </p>
         <p style="margin: 0; font-size: 0.8rem; opacity: 0.8;">
-            Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" style="color: #2c3e50; text-decoration: none;">Creative Commons Attribution 4.0 International License</a>
+            Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" style="color: #cbd5e1; text-decoration: none;">Creative Commons Attribution 4.0 International License</a>
         </p>
     </footer>
 
@@ -534,8 +536,8 @@ Technologies: HTML5 Canvas, CSS3, JavaScript, MathJax for LaTeX rendering
                 
                 // Space axis (x')
                 ctx.beginPath();
-                ctx.moveTo(centerX - 300 * Math.cos(angle), centerY - 300 * Math.sin(angle));
-                ctx.lineTo(centerX + 300 * Math.cos(angle), centerY + 300 * Math.sin(angle));
+                ctx.moveTo(centerX - 300 * Math.cos(angle), centerY + 300 * Math.sin(angle));
+                ctx.lineTo(centerX + 300 * Math.cos(angle), centerY - 300 * Math.sin(angle));
                 ctx.stroke();
             }
             
@@ -544,15 +546,16 @@ Technologies: HTML5 Canvas, CSS3, JavaScript, MathJax for LaTeX rendering
             ctx.lineWidth = 1;
             ctx.setLineDash([5, 5]);
             
-            // Light rays at 45 degrees
+            // Light rays at 45 degrees through the origin (equal steps in x and ct)
+            const d = Math.max(canvas.width, canvas.height);
             ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(canvas.width, canvas.height);
+            ctx.moveTo(centerX - d, centerY - d);
+            ctx.lineTo(centerX + d, centerY + d);
             ctx.stroke();
-            
+
             ctx.beginPath();
-            ctx.moveTo(canvas.width, 0);
-            ctx.lineTo(0, canvas.height);
+            ctx.moveTo(centerX - d, centerY + d);
+            ctx.lineTo(centerX + d, centerY - d);
             ctx.stroke();
             
             ctx.setLineDash([]);
@@ -733,9 +736,9 @@ Technologies: HTML5 Canvas, CSS3, JavaScript, MathJax for LaTeX rendering
                 const interval = c * c * dt * dt - dx * dx;
                 
                 let intervalType = '';
-                if (interval > 0) intervalType = 'Timelike';
-                else if (interval < 0) intervalType = 'Spacelike';
-                else intervalType = 'Lightlike';
+                if (Math.abs(interval) < 0.05) intervalType = 'Lightlike';
+                else if (interval > 0) intervalType = 'Timelike';
+                else intervalType = 'Spacelike';
                 
                 intervalCalculation.innerHTML = `
                     $\\Delta t = ${dt.toFixed(2)}$, $\\Delta x = ${dx.toFixed(2)}$<br>
@@ -754,7 +757,7 @@ Technologies: HTML5 Canvas, CSS3, JavaScript, MathJax for LaTeX rendering
                 `;
                 
                 // Re-render MathJax for dynamic content
-                if (window.MathJax) {
+                if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
                     MathJax.typesetPromise([intervalCalculation, lorentzCalculation]);
                 }
             } else {
@@ -762,7 +765,7 @@ Technologies: HTML5 Canvas, CSS3, JavaScript, MathJax for LaTeX rendering
                 lorentzCalculation.innerHTML = `$\\gamma = ${gamma.toFixed(3)}$`;
                 
                 // Re-render MathJax for dynamic content
-                if (window.MathJax) {
+                if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
                     MathJax.typesetPromise([lorentzCalculation]);
                 }
             }
@@ -786,8 +789,8 @@ Technologies: HTML5 Canvas, CSS3, JavaScript, MathJax for LaTeX rendering
         
         canvas.addEventListener('mousedown', (e) => {
             const rect = canvas.getBoundingClientRect();
-            const clickX = e.clientX - rect.left;
-            const clickY = e.clientY - rect.top;
+            const clickX = (e.clientX - rect.left) * canvas.width / rect.width;
+            const clickY = (e.clientY - rect.top) * canvas.height / rect.height;
             const scale = getScale();
             
             // Check if clicking on existing event first
@@ -824,8 +827,8 @@ Technologies: HTML5 Canvas, CSS3, JavaScript, MathJax for LaTeX rendering
             if (isDragging) {
                 const rect = canvas.getBoundingClientRect();
                 dragEnd = { 
-                    x: e.clientX - rect.left, 
-                    y: e.clientY - rect.top 
+                    x: (e.clientX - rect.left) * canvas.width / rect.width,
+                    y: (e.clientY - rect.top) * canvas.height / rect.height
                 };
                 render();
             }
@@ -940,14 +943,14 @@ Technologies: HTML5 Canvas, CSS3, JavaScript, MathJax for LaTeX rendering
             // Earth twin stays at origin, space twin travels
             events = [
                 { x: 0, t: 0 },     // Departure
-                { x: 3, t: 5 },     // Turnaround point
-                { x: 0, t: 10 }     // Return
+                { x: 1.5, t: 2.5 }, // Turnaround point (v = 0.6c)
+                { x: 0, t: 5 }      // Return
             ];
             
             // Add world lines for both twins
             worldLines = [
-                { points: [{ x: 0, t: 0 }, { x: 0, t: 10 }] }, // Earth twin
-                { points: [{ x: 0, t: 0 }, { x: 3, t: 5 }, { x: 0, t: 10 }] } // Space twin
+                { points: [{ x: 0, t: 0 }, { x: 0, t: 5 }] }, // Earth twin
+                { points: [{ x: 0, t: 0 }, { x: 1.5, t: 2.5 }, { x: 0, t: 5 }] } // Space twin
             ];
             
             selectedEvents = [0, 2];
@@ -981,11 +984,12 @@ Technologies: HTML5 Canvas, CSS3, JavaScript, MathJax for LaTeX rendering
             velocitySlider.value = velocity;
             velocityValue.textContent = velocity.toFixed(2);
             
-            // Rod endpoints at same time in lab frame
+            // Rod of proper length 4 at rest in S. The two selected events are on the
+            // rod's ends and simultaneous in S' (Δt' = 0), so Δx' = L = L0/γ = 2.4
             events = [
-                { x: -2, t: 3 },    // Left end
-                { x: 2, t: 3 },     // Right end
-                { x: -2, t: 0 },    // Left end earlier
+                { x: -2, t: 0 },    // Left end
+                { x: 2, t: 3.2 },   // Right end, at the same t' as the left end
+                { x: -2, t: 3 },    // Left end later
                 { x: 2, t: 0 }      // Right end earlier
             ];
             
@@ -1027,7 +1031,7 @@ Technologies: HTML5 Canvas, CSS3, JavaScript, MathJax for LaTeX rendering
             render();
         }
         
-        function showTab(tabName) {
+        function showTab(tabName, evt) {
             // Hide all tab contents
             document.querySelectorAll('.tab-content').forEach(content => {
                 content.classList.remove('active');
@@ -1042,7 +1046,7 @@ Technologies: HTML5 Canvas, CSS3, JavaScript, MathJax for LaTeX rendering
             document.getElementById(tabName).classList.add('active');
             
             // Add active class to clicked tab
-            event.target.classList.add('active');
+            (evt || window.event).target.classList.add('active');
         }
         
         // Initialize
@@ -1052,5 +1056,5 @@ Technologies: HTML5 Canvas, CSS3, JavaScript, MathJax for LaTeX rendering
         render();
         updateCalculations();
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97c328b531b99f89',t:'MTc1NzM4MzkyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>

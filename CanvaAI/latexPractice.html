@@ -620,7 +620,7 @@
                     hint: "Use \\begin{vmatrix} for determinant notation with vertical bars."
                 },
                 {
-                    text: "Build a complex table with merged cells and multiple column types.",
+                    text: "Build a 3-column table (left, center and right aligned columns) matching the Expected Output.",
                     answer: "\\begin{array}{|l|c|r|} \\hline \\text{Left} & \\text{Center} & \\text{Right} \\\\ \\hline \\text{Data 1} & 123 & \\$45.67 \\\\ \\text{Data 2} & 456 & \\$89.01 \\\\ \\hline \\end{array}",
                     hint: "Use |l|c|r| for left, center, right alignment. Use \\text{} for text and \\$ for currency."
                 }
@@ -654,7 +654,7 @@
                 {
                     text: "Create a commutative diagram with arrows and multiple levels.",
                     answer: "\\begin{array}{ccc} A & \\xrightarrow{f} & B \\\\ \\downarrow{g} & & \\downarrow{h} \\\\ C & \\xrightarrow{k} & D \\end{array}",
-                    hint: "Use \\xrightarrow{} for labeled arrows, \\downarrow{} for vertical arrows, array for positioning."
+                    hint: "Use \\xrightarrow{} for labeled arrows, \\downarrow followed by its label (e.g. \\downarrow g) for vertical arrows, and array for positioning."
                 },
                 {
                     text: "Express a tensor equation with multiple indices and Einstein notation.",
@@ -1043,7 +1043,7 @@
             ],
             economics: [
                 {
-                    text: "Write the basic profit equation: Profit = Revenue - Costs.",
+                    text: "Write the basic profit equation using TR (total revenue) and TC (total cost).",
                     answer: "\\text{Profit} = TR - TC",
                     hint: "Use \\text{} for words. TR is total revenue, TC is total cost."
                 },
@@ -1063,7 +1063,7 @@
                     hint: "Average cost equals total cost divided by quantity. Use \\frac{}{} for the fraction."
                 },
                 {
-                    text: "Write the marginal cost formula using calculus notation.",
+                    text: "Write the marginal cost formula using Δ (change) notation.",
                     answer: "MC = \\frac{\\Delta TC}{\\Delta Q}",
                     hint: "Marginal cost is change in total cost over change in quantity. Use \\Delta for change."
                 },
@@ -1401,7 +1401,7 @@
                     { symbol: "Text in math", latex: "\\text{speed}" },
                     { symbol: "Greek pi", latex: "\\pi" },
                     { symbol: "Equals sign", latex: "=" },
-                    { symbol: "Plus/minus", latex: "+" }
+                    { symbol: "Plus/minus", latex: "\\pm" }
                 ]
             },
             advanced: {
@@ -1525,7 +1525,7 @@
                     { symbol: "Reaction arrow", latex: "\\rightarrow" },
                     { symbol: "Equilibrium", latex: "\\rightleftharpoons" },
                     { symbol: "Concentration", latex: "[A]" },
-                    { symbol: "Reversible", latex: "\\leftrightarrow" }
+                    { symbol: "Resonance", latex: "\\leftrightarrow" }
                 ],
                 "Math Functions": [
                     { symbol: "Logarithm", latex: "\\log" },
@@ -1673,23 +1673,34 @@
             showExpectedOutput();
         }
 
+        // Comparison key for two pieces of LaTeX that render the same way:
+        // drops $...$, $$...$$ and \[...\] wrappers, spaces and thin spaces (\, \; \! \:),
+        // braces around a single character (H_{2}O = H_2O), and treats \rightarrow as \to.
+        function normalizeLatex(s) {
+            let t = s.trim();
+            t = t.replace(/^\$\$([\s\S]*)\$\$$/, '$1').replace(/^\$([\s\S]*)\$$/, '$1').replace(/^\\\[([\s\S]*)\\\]$/, '$1');
+            t = t.replace(/\\[,;!:]/g, '').replace(/\s+/g, '');
+            t = t.replace(/\\rightarrow(?![a-zA-Z])/g, '\\to');
+            t = t.replace(/\{([^{}\\])\}/g, '$1');
+            return t;
+        }
+
         function checkAnswer() {
             const userInput = document.getElementById('latexInput').value.trim();
             const correctAnswer = challenges[currentSubject][currentChallengeIndex].answer;
             const feedback = document.getElementById('feedback');
             
-            // Simple comparison (could be enhanced with more sophisticated matching)
-            const isCorrect = userInput.toLowerCase().replace(/\s+/g, '') === 
-                             correctAnswer.toLowerCase().replace(/\s+/g, '') ||
-                             correctAnswer.split(' \\text{ or } ').some(alt => 
-                                 userInput.toLowerCase().replace(/\s+/g, '') === 
-                                 alt.toLowerCase().replace(/\s+/g, ''));
+            // Compare in a forgiving but case-sensitive way (\delta is not \Delta)
+            const userKey = normalizeLatex(userInput);
+            const isCorrect = userKey === normalizeLatex(correctAnswer) ||
+                             correctAnswer.split(' \\text{ or } ').some(alt => userKey === normalizeLatex(alt));
             
             if (isCorrect) {
                 feedback.innerHTML = '🎉 Correct! Well done!';
                 feedback.className = 'feedback correct';
             } else {
-                feedback.innerHTML = `❌ Not quite right. The correct answer is: <code>${correctAnswer}</code>`;
+                feedback.innerHTML = '❌ Not quite right. The correct answer is: <code></code>';
+                feedback.querySelector('code').textContent = correctAnswer;
                 feedback.className = 'feedback incorrect';
             }
         }
@@ -1724,7 +1735,7 @@
             previewBox.innerHTML = mathInput;
             
             // Re-render MathJax
-            if (window.MathJax) {
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
                 MathJax.typesetPromise([previewBox]).catch((err) => {
                     previewBox.innerHTML = '<span style="color: #dc3545;">Error rendering LaTeX</span>';
                 });
@@ -1750,7 +1761,7 @@
             expectedOutputBox.innerHTML = mathInput;
             
             // Re-render MathJax for expected output
-            if (window.MathJax) {
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
                 MathJax.typesetPromise([expectedOutputBox]).catch((err) => {
                     expectedOutputBox.innerHTML = '<span style="color: #dc3545;">Error rendering expected output</span>';
                 });
@@ -1804,5 +1815,5 @@
             btn.addEventListener('click', () => updateSubject(btn.dataset.subject));
         });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97ff6421471bd03c',t:'MTc1ODAxNTUwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
