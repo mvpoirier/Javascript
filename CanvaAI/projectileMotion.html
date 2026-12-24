@@ -145,6 +145,16 @@
       padding: .12em .18em 0;
     }
 
+    /* Text sizes and button colours that Canva used to supply */
+    h1.canva-text { font-size: clamp(1.9rem, 4vw, 3rem); }
+    h2.canva-text { font-size: 1.35rem; }
+    .canva-button { font-weight: 600; cursor: pointer; }
+    .canva-button[type="submit"] { background: var(--amber); color: var(--ink); }
+    #reveal-button { border-color: var(--cyan); color: var(--cyan); }
+    #reset-button { background: rgba(168, 190, 211, .14); color: #ecf6ff; }
+    .canva-tag { background: rgba(126, 232, 226, .14); color: var(--cyan); }
+    .canva-banner { background: rgba(126, 232, 226, .1); color: var(--cyan); }
+
     .fade-up { animation: fadeUp .55s ease both; }
     .delay-1 { animation-delay: .1s; }
     .delay-2 { animation-delay: .2s; }
@@ -221,11 +231,11 @@
        </div><button data-template-id="projectile-calculate-button" class="canva-button lg:col-span-4 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-amber-200" type="submit"> <i data-lucide="crosshair" class="h-5 w-5"></i> <span data-template-id="projectile-calculate-button-label" class="canva-text">Calculate trajectory</span> </button>
       </form>
       <div class="mt-5"><button id="reveal-button" data-template-id="reveal-button" type="button" class="canva-button flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-3 font-semibold transition hover:bg-cyan-200/10 focus:outline-none focus:ring-2 focus:ring-cyan-200"> <i data-lucide="eye" class="h-5 w-5"></i> <span data-template-id="reveal-button-label" class="canva-text">Reveal answer</span> </button>
-       <div id="revealed-state" data-template-id="revealed-state" class="canva-banner hidden items-center justify-center gap-2 rounded-xl px-4 py-3"><i data-lucide="check-circle-2" class="h-5 w-5"></i> <span data-template-id="revealed-state-label" class="canva-text"></span>
+       <div id="revealed-state" data-template-id="revealed-state" class="canva-banner hidden items-center justify-center gap-2 rounded-xl px-4 py-3"><i data-lucide="check-circle-2" class="h-5 w-5"></i> <span data-template-id="revealed-state-label" class="canva-text">Answer revealed below</span>
        </div>
       </div>
       <div id="result-panel" class="result-card mt-4 hidden rounded-2xl p-4" aria-live="polite">
-       <p data-template-id="answer-kicker" class="canva-text mono text-xs uppercase tracking-[.15em]"></p>
+       <p data-template-id="answer-kicker" class="canva-text mono text-xs uppercase tracking-[.15em]">Answer</p>
        <p id="result-formula" class="mono mt-2 text-xs leading-relaxed text-cyan-200"></p>
        <div id="result-grid" class="mt-3 grid grid-cols-2 gap-3"></div>
        <div id="result-derivation" class="derivation-card mt-4 rounded-xl p-4" aria-label="LaTeX derivation of the projectile calculations"></div>
@@ -240,15 +250,15 @@
       </div>
       <div class="grid gap-4 md:grid-cols-2">
        <article data-template-id="components-reference-card" class="canva-card formula-card rounded-2xl p-5">
-        <h3 data-template-id="components-reference-title" class="canva-text mono font-bold"></h3>
-        <p data-template-id="components-reference-body" class="canva-text mt-3 leading-relaxed"></p>
+        <h3 data-template-id="components-reference-title" class="canva-text mono font-bold">Velocity Components</h3>
+        <p data-template-id="components-reference-body" class="canva-text mt-3 leading-relaxed">Split the launch velocity v into a horizontal and a vertical part. The angle θ is measured from the horizontal.</p>
         <div class="equation mt-4 rounded-xl bg-slate-950/35 px-4 py-3 text-center text-cyan-100">
          \(v_x = v\cos\theta \;\cdot\; v_y = v\sin\theta\)
         </div>
        </article>
        <article data-template-id="flight-reference-card" class="canva-card formula-card rounded-2xl p-5">
-        <h3 data-template-id="flight-reference-title" class="canva-text mono font-bold"></h3>
-        <p data-template-id="flight-reference-body" class="canva-text mt-3 leading-relaxed"></p>
+        <h3 data-template-id="flight-reference-title" class="canva-text mono font-bold">Height During Flight</h3>
+        <p data-template-id="flight-reference-body" class="canva-text mt-3 leading-relaxed">The vertical motion has a constant downward acceleration g, so the height y depends on the launch height h, the vertical launch velocity and the time t. Air resistance is ignored.</p>
         <div class="equation mt-4 rounded-xl bg-slate-950/35 px-4 py-3 text-center text-coral-100">
          \(y = h + v_y t - \frac{1}{2}gt^2\)
         </div>
@@ -262,18 +272,18 @@
       </div>
       <div class="grid gap-4 md:grid-cols-3">
        <article data-template-id="vector-walkthrough" class="canva-card formula-card rounded-2xl p-5">
-        <h3 data-template-id="vector-walkthrough-title" class="canva-text mono font-bold"></h3>
-        <p data-template-id="vector-walkthrough-body" class="canva-text mt-3 leading-relaxed"></p>
+        <h3 data-template-id="vector-walkthrough-title" class="canva-text mono font-bold">1. Resolve the Velocity</h3>
+        <p data-template-id="vector-walkthrough-body" class="canva-text mt-3 leading-relaxed">Find the horizontal and vertical components of the launch velocity. With no air resistance, the horizontal component stays the same for the whole flight.</p>
         <p class="equation mt-4 text-base text-cyan-100">\(v_x = v\cos\theta\)</p>
        </article>
        <article data-template-id="height-walkthrough" class="canva-card formula-card rounded-2xl p-5">
-        <h3 data-template-id="height-walkthrough-title" class="canva-text mono font-bold"></h3>
-        <p data-template-id="height-walkthrough-body" class="canva-text mt-3 leading-relaxed"></p>
+        <h3 data-template-id="height-walkthrough-title" class="canva-text mono font-bold">2. Find the Maximum Height</h3>
+        <p data-template-id="height-walkthrough-body" class="canva-text mt-3 leading-relaxed">At the highest point the vertical velocity is zero. Add the height gained after launch to the launch height h.</p>
         <p class="equation mt-4 text-base text-amber-100">\(H = h + \frac{v_y^2}{2g}\)</p>
        </article>
        <article data-template-id="range-walkthrough" class="canva-card formula-card rounded-2xl p-5">
-        <h3 data-template-id="range-walkthrough-title" class="canva-text mono font-bold"></h3>
-        <p data-template-id="range-walkthrough-body" class="canva-text mt-3 leading-relaxed"></p>
+        <h3 data-template-id="range-walkthrough-title" class="canva-text mono font-bold">3. Find the Range</h3>
+        <p data-template-id="range-walkthrough-body" class="canva-text mt-3 leading-relaxed">Find the time t when the projectile reaches the ground (y = 0), then multiply it by the constant horizontal velocity.</p>
         <p class="equation mt-4 text-base text-coral-100">\(R = v_x t\)</p>
        </article>
       </div>
